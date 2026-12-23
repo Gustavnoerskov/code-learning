@@ -1,0 +1,27 @@
+{
+    // Ctrl+Shift+B: compile the open C/C++ file and run it.
+    // The .exe is placed in build/ (ignored by git).
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build and run current file",
+            "type": "shell",
+            "command": "New-Item -ItemType Directory -Force build | Out-Null; $cc = if ('${fileExtname}' -eq '.c') { 'gcc' } else { 'g++' }; & $cc -Wall -Wextra -g '${file}' -o 'build/${fileBasenameNoExtension}.exe'; if ($LASTEXITCODE -eq 0) { & './build/${fileBasenameNoExtension}.exe' }",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "shell": {
+                    "executable": "powershell.exe",
+                    "args": ["-NoProfile", "-Command"]
+                }
+            },
+            "problemMatcher": ["$gcc"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "clear": true
+            }
+        }
+    ]
+}
