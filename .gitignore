@@ -1,0 +1,31 @@
+# C / C++ build output
+*.o
+*.obj
+*.exe
+*.out
+*.a
+*.lib
+*.dll
+*.so
+build/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# MATLAB
+*.asv
+*.mex*
+slprj/
+
+# Secrets
+.env
+
+# Editor / OS
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+Thumbs.db
+desktop.ini
